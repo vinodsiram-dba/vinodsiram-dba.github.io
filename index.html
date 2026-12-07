@@ -38,6 +38,78 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who is Vinod Siram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vinod Siram (full name Venkat Vinod Kumar Siram) is a Senior Oracle DBA and multi-platform Database Engineer with over 20 years of experience running mission-critical databases for companies including Sephora, Walmart, PayPal, Wells Fargo and Verizon Wireless."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Vinod Siram specialise in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oracle Database (9i to 21c, Exadata, RAC, CDB/PDB), high availability and disaster recovery with Data Guard and RMAN, heterogeneous replication with Oracle GoldenGate, performance tuning with AWR and ASH, and cloud migrations to OCI and AWS. He also works with MySQL, Microsoft SQL Server, PostgreSQL and Azure Cosmos DB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which companies has Vinod Siram worked with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Through Sterling5, Inc. he has supported Sephora (2016 to present), Walmart (2014 to 2016), PayPal (2011 to 2014) and Wells Fargo (2010 to 2011). Earlier he worked on Verizon Wireless (Trianz), Sprint Nextel (MphasiS), Kenexa Technologies, Oxygen Networks and SSP 2000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are Vinod Siram's notable achievements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "He migrated more than 65 million user records during a large application upgrade at Sephora and was recognised as a top performer. He managed 500+ Walmart databases of 10 to 40 TB each, supported about 1,000 TB of live and 4,000 TB of standby database storage at PayPal, and migrated on-premises databases to Oracle Cloud (OCI) using GoldenGate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where did Vinod Siram study?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "He holds an M.Sc. in Computer Science (2001) and a B.Sc. (1999), both from Osmania University, Hyderabad, India."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Vinod Siram need visa sponsorship to work in the US?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. He is a U.S. Green Card holder and does not require sponsorship."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I watch Vinod Siram's videos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On his YouTube channel, youtube.com/@VinodSiram-DBA, which includes the AI Basics series on artificial intelligence and machine learning. The videos are also on vinodsiram.com."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I contact Vinod Siram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By email at svvinod@gmail.com or on LinkedIn at linkedin.com/in/vinodsiram."
+      }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f2545b'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'>VS</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,6 +261,16 @@ section{padding:100px 0}
 .vtopic{color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
 .vbody h3{font-size:1.02rem;margin-top:6px;line-height:1.35}
 .vbody p{color:var(--muted);font-size:.88rem;margin-top:6px}
+
+/* faq */
+.faq{max-width:820px;margin:40px auto 0;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .2s}
+.faq details[open],.faq details:hover{border-color:rgba(242,84,91,.45)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:700;font-size:1.02rem;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:1.5rem;font-weight:400;line-height:1;flex:none;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 22px 20px;color:var(--muted);font-size:.95rem}
 
 /* contact */
 .contact-box{background:linear-gradient(135deg,rgba(242,84,91,.14),rgba(255,122,89,.05));border:1px solid rgba(242,84,91,.3);border-radius:28px;padding:56px 40px;text-align:center}
@@ -370,6 +452,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
     <div class="vfilters" id="vfilters"></div>
     <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<!-- QUICK FACTS / FAQ (kept in sync with the FAQPage data in <head>) -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">Quick Facts</div>
+      <h2 class="title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Who is Vinod Siram?</summary><p>Vinod Siram (full name Venkat Vinod Kumar Siram) is a Senior Oracle DBA and multi-platform Database Engineer with over 20 years of experience running mission-critical databases for companies including Sephora, Walmart, PayPal, Wells Fargo and Verizon Wireless.</p></details>
+      <details><summary>What does Vinod Siram specialise in?</summary><p>Oracle Database (9i to 21c, Exadata, RAC, CDB/PDB), high availability and disaster recovery with Data Guard and RMAN, heterogeneous replication with Oracle GoldenGate, performance tuning with AWR and ASH, and cloud migrations to OCI and AWS. He also works with MySQL, Microsoft SQL Server, PostgreSQL and Azure Cosmos DB.</p></details>
+      <details><summary>Which companies has Vinod Siram worked with?</summary><p>Through Sterling5, Inc. he has supported Sephora (2016 to present), Walmart (2014 to 2016), PayPal (2011 to 2014) and Wells Fargo (2010 to 2011). Earlier he worked on Verizon Wireless (Trianz), Sprint Nextel (MphasiS), Kenexa Technologies, Oxygen Networks and SSP 2000.</p></details>
+      <details><summary>What are Vinod Siram's notable achievements?</summary><p>He migrated more than 65 million user records during a large application upgrade at Sephora and was recognised as a top performer. He managed 500+ Walmart databases of 10 to 40 TB each, supported about 1,000 TB of live and 4,000 TB of standby database storage at PayPal, and migrated on-premises databases to Oracle Cloud (OCI) using GoldenGate.</p></details>
+      <details><summary>Where did Vinod Siram study?</summary><p>He holds an M.Sc. in Computer Science (2001) and a B.Sc. (1999), both from Osmania University, Hyderabad, India.</p></details>
+      <details><summary>Does Vinod Siram need visa sponsorship to work in the US?</summary><p>No. He is a U.S. Green Card holder and does not require sponsorship.</p></details>
+      <details><summary>Where can I watch Vinod Siram's videos?</summary><p>On his YouTube channel, youtube.com/@VinodSiram-DBA, which includes the AI Basics series on artificial intelligence and machine learning. The videos are also on vinodsiram.com.</p></details>
+      <details><summary>How can I contact Vinod Siram?</summary><p>By email at svvinod@gmail.com or on LinkedIn at linkedin.com/in/vinodsiram.</p></details>
+    </div>
   </div>
 </section>
 

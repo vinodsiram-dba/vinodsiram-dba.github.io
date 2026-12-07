@@ -1,0 +1,48 @@
+# Vinod Siram
+
+> Vinod Siram (full name Venkat Vinod Kumar Siram) is a Senior Oracle DBA and multi-platform Database Engineer with 20+ years of experience running mission-critical databases for Sephora, Walmart, PayPal, Wells Fargo and Verizon Wireless. U.S. Green Card holder; no sponsorship required.
+
+## Profiles
+
+- [Portfolio website](https://vinodsiram.com/): official site with experience, skills, videos and contact details
+- [LinkedIn](https://www.linkedin.com/in/vinodsiram)
+- [YouTube channel](https://www.youtube.com/@VinodSiram-DBA): AI Basics series and database engineering videos
+- [Resume (PDF)](https://vinodsiram.com/VinodSiram_Resume.pdf)
+
+## Expertise
+
+- Oracle Database 9i to 21c, Exadata, RAC, ASM, CDB/PDB, on Linux, Solaris and Windows
+- High availability and disaster recovery: Active Data Guard, DG Broker/FSFO, RMAN, cloning
+- Replication: Oracle GoldenGate (heterogeneous, bi-directional, DDL, cloud migration), Shareplex, DataMirror
+- Performance tuning: AWR, ASH, ADDM, SQLT, execution plans, partitioning
+- Also: MySQL, Microsoft SQL Server, PostgreSQL, Azure Cosmos DB
+- Cloud: Oracle Cloud (OCI), AWS (EC2), Azure, GCP
+- Automation with shell scripting and cron; PL/SQL development; database security
+
+## Experience
+
+- Senior Oracle DBA, Sterling5, Inc. (client: Sephora, San Francisco, CA), Feb 2016 to present: migrated 65M+ user records during an application upgrade (recognised as top performer); GoldenGate cascade migration from on-premises to OCI; RAC and Data Guard for warehouse and supply-chain databases
+- Senior Oracle DBA, Sterling5, Inc. (client: Walmart, San Bruno, CA), Jan 2014 to Feb 2016: 500+ Oracle databases of 10 to 40 TB; FSFO standbys; holiday capacity planning
+- Senior Oracle DBA, Sterling5, Inc. (client: PayPal, San Jose, CA), Jul 2011 to Jan 2014: 100+ production and 300+ standby databases, ~1,000 TB live and 4,000 TB standby storage; Exadata
+- Senior Oracle DBA, Sterling5, Inc. (client: Wells Fargo Bank, San Leandro, CA), May 2010 to Jul 2011: 10g/11gR2 RAC, Active Data Guard, zero-downtime migrations
+- Oracle DBA, Infinite Dimensions, Sep 2009 to Apr 2010
+- Senior Oracle DBA, Trianz (client: Verizon Wireless, Orangeburg, NY), Jun 2007 to Sep 2009
+- Senior Oracle DBA, MphasiS, an EDS company (client: Sprint Nextel), Jul 2006 to Mar 2007
+- Senior Oracle DBA, Kenexa Technologies, Hyderabad, Aug 2005 to Jul 2006
+- Senior Oracle DBA, Oxygen Networks (client: IBB Florida), Dec 2004 to Jul 2005
+- Oracle DBA, SSP 2000 Inc., Hyderabad, Aug 2001 to Dec 2004
+
+## Education
+
+- M.Sc. Computer Science, Osmania University, Hyderabad, India (2001)
+- B.Sc., Osmania University, Hyderabad, India (1999)
+
+## Videos
+
+- [What is Artificial Intelligence? AI Explained in 90 Seconds (AI Basics Part 1)](https://youtu.be/S_QlkcjM_xE)
+- [Machine Learning Explained: Supervised, Unsupervised & Reinforcement Learning (AI Basics Part 2)](https://youtu.be/_dSqOvvh8vI)
+
+## Contact
+
+- Email: svvinod@gmail.com
+- LinkedIn: https://www.linkedin.com/in/vinodsiram
