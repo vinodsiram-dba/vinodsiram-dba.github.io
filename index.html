@@ -281,6 +281,36 @@ section{padding:100px 0}
 .faq details p{padding:0 22px 20px;color:var(--muted);font-size:.95rem}
 
 /* contact */
+/* availability calendar */
+.cal{--row:24px;--gut:58px;margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.cal-nav{display:flex;align-items:center;gap:10px}
+.cal-nav h3{font-size:1.1rem;margin-left:6px}
+.cal-nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:border-color .2s}
+.cal-nav button:hover:not(:disabled){border-color:var(--accent)}
+.cal-nav button:disabled{opacity:.35;cursor:default}
+.cal-nav svg{width:16px;height:16px}
+.cal-tz{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);min-width:0}
+.cal-tz select{font:inherit;font-weight:600;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%;min-width:0}
+.cal-note{margin:16px 0 20px;color:var(--muted);font-size:.93rem}
+.cal-note b{color:var(--text)}
+.cal-days,.cal-body{display:grid;grid-template-columns:var(--gut) repeat(7,minmax(0,1fr))}
+.cal-days div{text-align:center;padding-bottom:10px;font-size:.76rem;font-weight:600;color:var(--muted);line-height:1.35}
+.cal-days b{display:block;font-size:1.05rem;color:var(--text)}
+.cal-days .today,.cal-days .today b{color:var(--accent)}
+.cal-hours{position:relative}
+.cal-hours span{position:absolute;right:10px;transform:translateY(-50%);font-size:.7rem;color:var(--muted);white-space:nowrap}
+.cal-col{position:relative;height:calc(var(--row)*24);border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px calc(var(--row)*3))}
+.cal-col:last-child{border-right:1px solid var(--line)}
+.cal-busy{position:absolute;left:3px;right:3px;border-radius:8px;overflow:hidden;padding:6px 8px;font-size:.72rem;line-height:1.35;color:#ffc9c5;background:#3b1c1f;border-left:3px solid var(--accent)}
+.cal-busy b{display:block;color:#fff}
+.cal-now{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:#fff;z-index:2}
+.cal-now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff}
+.cal-key{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;color:var(--muted)}
+.cal-key span{display:flex;align-items:center;gap:8px}
+.cal-key i{width:16px;height:12px;border-radius:4px;border:1px solid #4a4a4a}
+.cal-key .k-busy{background:#3b1c1f;border:0;border-left:3px solid var(--accent)}
+.cal-key .k-now{height:2px;border:0;background:#fff}
 .contact-box{background:linear-gradient(135deg,rgba(242,84,91,.14),rgba(255,122,89,.05));border:1px solid rgba(242,84,91,.3);border-radius:28px;padding:56px 40px;text-align:center}
 .contact-items{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:32px}
 .contact-items a{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:14px 22px;border-radius:16px;font-weight:600;transition:.2s}
@@ -297,6 +327,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.caret{animation:none}}
 
+@media (min-width:761px) and (max-width:960px){
+  .nav-links{gap:15px}
+  .nav-links a{font-size:.84rem;white-space:nowrap}
+  .nav .btn{padding:8px 14px;font-size:.8rem}
+  .brand{font-size:1.3rem;white-space:nowrap}
+}
 @media (max-width:900px){
   .about-grid{grid-template-columns:1fr;gap:36px}
   .about-grid .stats{position:static}
@@ -317,6 +353,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .job .when{padding:0 0 8px 4px;text-align:left}
   .job .when span{display:inline}
   .contact-box{padding:40px 20px}
+  .cal{--row:20px;--gut:44px;padding:18px 12px}
+  .cal-tz{width:100%}
+  .cal-tz select{flex:1}
+  .cal-hours span{right:6px;font-size:.64rem}
+  .cal-busy{left:2px;right:2px;padding:5px 0;text-align:center;border-left:0;border-top:3px solid var(--accent);border-radius:6px}
+  .cal-busy b{font-size:.66rem}
+  .cal-busy span{display:none}
   .contact-items{flex-direction:column;gap:12px}
   .contact-items a{justify-content:center;padding:14px 10px;gap:10px;font-size:clamp(.78rem,3.8vw,.95rem);min-width:0;overflow-wrap:anywhere}
 }
@@ -334,6 +377,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#videos" id="videosLink">Videos</a>
+      <a href="#availability">Availability</a>
       <a href="#contact" class="btn btn-primary">Contact Me</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -486,6 +530,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </section>
 
+<!-- AVAILABILITY -->
+<section id="availability">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">Availability</div>
+      <h2 class="title">When to reach me</h2>
+      <p class="lead">My office hours are blocked out below, shown in your own time zone.</p>
+    </div>
+    <div class="cal reveal">
+      <div class="cal-top">
+        <div class="cal-nav">
+          <button id="calPrev" aria-label="Previous 7 days"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button id="calNext" aria-label="Next 7 days"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          <h3 id="calRange" aria-live="polite"></h3>
+        </div>
+        <label class="cal-tz">Time zone <select id="calTz"></select></label>
+      </div>
+      <p class="cal-note" id="calNote"></p>
+      <div class="cal-days" id="calDays"></div>
+      <div class="cal-body" id="calBody"></div>
+      <div class="cal-key"><span><i class="k-busy"></i>At work (blocked)</span><span><i></i>Outside office hours</span><span><i class="k-now"></i>Now</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
@@ -527,6 +596,9 @@ const skills = [
   ["Languages", ["PL/SQL","SQL","UNIX Shell Scripting"]],
   ["Other Tools", ["ServiceNow","JIRA","Remedy","PVCS","PuTTY","SecureCRT","Exceed"]]
 ];
+
+// Office hours: 24-hour clock, in Vinod's own time zone. days: 0 = Sunday ... 6 = Saturday
+const office = { tz: "America/Los_Angeles", start: 8, end: 17, days: [1,2,3,4,5] };
 
 // ---------- VIDEOS ----------
 // To add a video, copy one line below and paste the YouTube link, a title, a topic and
@@ -656,6 +728,74 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
     filt.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
     grid.querySelectorAll(".video").forEach(card => card.style.display = (b.dataset.t === "All" || card.dataset.topic === b.dataset.t) ? "" : "none");
   });
+})();
+
+// ---------- Availability calendar ----------
+// Works from real moments in time, so daylight saving changes in either time zone are handled.
+(() => {
+  const $ = id => document.getElementById(id), DAY = 864e5;
+  // the wall clock in a time zone at a given moment: day (as a UTC midnight) and hour of day
+  const fmts = {};
+  const wall = (ms, tz) => {
+    const f = fmts[tz] ??= new Intl.DateTimeFormat("en-US", {timeZone:tz, hourCycle:"h23", year:"numeric", month:"numeric", day:"numeric", hour:"numeric", minute:"numeric"});
+    const p = {}; f.formatToParts(ms).forEach(x => p[x.type] = +x.value);
+    return { day: Date.UTC(p.year, p.month-1, p.day), hour: p.hour + p.minute/60 };
+  };
+  // the moment when a time zone's clock shows this day and hour
+  const moment = (day, hour, tz) => {
+    const want = day + hour*36e5; let ms = want;
+    for (let i = 0; i < 3; i++) { const w = wall(ms, tz); ms += want - (w.day + w.hour*36e5); }
+    return ms;
+  };
+  const busy = (day) => office.days.includes(new Date(day).getUTCDay()) ? [moment(day, office.start, office.tz), moment(day, office.end, office.tz)] : null;
+  const time = (ms, tz) => new Intl.DateTimeFormat("en-US", {timeZone:tz, hour:"numeric", minute:"2-digit"}).format(ms).replace(":00", "");
+  const name = (ms, tz, style, loc = "en-US") => new Intl.DateTimeFormat(loc, {timeZone:tz, timeZoneName:style}).formatToParts(ms).find(x => x.type === "timeZoneName").value;
+  // short name such as IST or PST; browsers only know some of these in the local flavour of English
+  const abbr = (ms, tz) => ["en-US","en-IN","en-GB","en-AU"].map(l => name(ms, tz, "short", l)).find(n => !/[+-]/.test(n)) || name(ms, tz, "short");
+  const dayFmt = (day, o) => new Intl.DateTimeFormat("en-US", {timeZone:"UTC", ...o}).format(day);
+
+  const tzs = ["America/Los_Angeles","America/Denver","America/Chicago","America/New_York","Europe/London","Europe/Paris","Asia/Dubai","Asia/Kolkata","Asia/Singapore","Asia/Tokyo","Australia/Sydney","UTC"];
+  const names = {"America/Los_Angeles":"Pacific","America/Denver":"Mountain","America/Chicago":"Central","America/New_York":"Eastern","Asia/Kolkata":"India"};
+  let tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC", page = 0;
+  if (tz === "Asia/Calcutta") tz = "Asia/Kolkata"; // older name some browsers still use
+  if (!tzs.includes(tz)) tzs.unshift(tz);
+  $("calTz").innerHTML = tzs.map(z => `<option value="${z}"${z===tz?" selected":""}>${names[z] || z.split("/").pop().replace(/_/g," ")}${z==="UTC"?"":` (${abbr(Date.now(), z)})`}</option>`).join("");
+
+  function draw(){
+    const now = Date.now(), here = wall(now, tz), first = here.day + page*7*DAY;
+    const days = Array.from({length:7}, (_, i) => first + i*DAY);
+    $("calPrev").disabled = page === 0;
+    $("calRange").textContent = dayFmt(days[0], {month:"short", day:"numeric"}) + " – " + dayFmt(days[6], {month:"short", day:"numeric", year:"numeric"});
+    $("calDays").innerHTML = "<div></div>" + days.map(d => `<div class="${d===here.day?"today":""}">${dayFmt(d,{weekday:"short"})}<b>${dayFmt(d,{day:"numeric"})}</b></div>`).join("");
+
+    const cols = days.map(() => ""); let sample;
+    for (let d = first - 2*DAY; d <= days[6] + 2*DAY; d += DAY) {
+      const b = busy(d); if (!b) continue;
+      const s = wall(b[0], tz), e = wall(b[1], tz), label = time(b[0], tz) + " – " + time(b[1], tz);
+      if (d >= first) sample ??= b;
+      // a block that crosses midnight for the visitor is drawn in two parts
+      const parts = s.day === e.day ? [[s.day, s.hour, e.hour]] : [[s.day, s.hour, 24], [e.day, 0, e.hour]];
+      for (const [day, from, to] of parts) {
+        const i = days.indexOf(day); if (i < 0 || to <= from) continue;
+        cols[i] += `<div class="cal-busy" style="top:${from/24*100}%;height:${(to-from)/24*100}%" title="At work: ${label}"><b>Busy</b><span>${label}</span></div>`;
+      }
+    }
+    const t = days.indexOf(here.day);
+    if (t >= 0) cols[t] += `<div class="cal-now" style="top:${here.hour/24*100}%"></div>`;
+    const hours = Array.from({length:7}, (_, i) => (i+1)*3).map(h => `<span style="top:${h/24*100}%">${h%12||12} ${h<12?"AM":"PM"}</span>`).join("");
+    $("calBody").innerHTML = `<div class="cal-hours" aria-hidden="true">${hours}</div>` + cols.map(c => `<div class="cal-col">${c}</div>`).join("");
+
+    const [b0, b1] = sample, z = abbr(b0, tz), home = abbr(b0, office.tz);
+    const mine = `${time(b0, office.tz)} to ${time(b1, office.tz)} ${home}`;
+    $("calNote").innerHTML = wall(b0, tz).hour === office.start && z === home
+      ? `I'm at work <b>${mine}</b>, Monday to Friday.`
+      : `I'm at work <b>${time(b0, tz)} to ${time(b1, tz)} ${esc(z)}</b>, which is ${mine}, Monday to Friday.`;
+  }
+  $("calPrev").onclick = () => { if (page) { page--; draw(); } };
+  $("calNext").onclick = () => { page++; draw(); };
+  $("calTz").onchange = e => { tz = e.target.value; draw(); };
+  draw();
+  setInterval(draw, 6e4);
 })();
 
 // ---------- Typing effect ----------
