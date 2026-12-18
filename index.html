@@ -304,12 +304,14 @@ section{padding:100px 0}
 .cal-col:last-child{border-right:1px solid var(--line)}
 .cal-busy{position:absolute;left:3px;right:3px;border-radius:8px;overflow:hidden;padding:6px 8px;font-size:.72rem;line-height:1.35;color:#ffc9c5;background:#3b1c1f;border-left:3px solid var(--accent)}
 .cal-busy b{display:block;color:#fff}
+.cal-busy.sleep{background:#1c2130;border-left-color:#64748b;color:#b8c2d6}
 .cal-now{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:#fff;z-index:2}
 .cal-now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff}
 .cal-key{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;color:var(--muted)}
 .cal-key span{display:flex;align-items:center;gap:8px}
 .cal-key i{width:16px;height:12px;border-radius:4px;border:1px solid #4a4a4a}
 .cal-key .k-busy{background:#3b1c1f;border:0;border-left:3px solid var(--accent)}
+.cal-key .k-sleep{background:#1c2130;border:0;border-left:3px solid #64748b}
 .cal-key .k-now{height:2px;border:0;background:#fff}
 .cal-col{cursor:pointer}
 .cal-col:hover{background-color:rgba(255,255,255,.025)}
@@ -381,8 +383,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .cal-tz select{flex:1}
   .cal-hours span{right:6px;font-size:.64rem}
   .cal-busy{left:2px;right:2px;padding:5px 0;text-align:center;border-left:0;border-top:3px solid var(--accent);border-radius:6px}
-  .cal-busy b{font-size:.66rem}
+  .cal-busy b{font-size:clamp(.56rem,2.6vw,.66rem);white-space:nowrap}
   .cal-busy span{display:none}
+  .cal-busy.sleep{border-top-color:#64748b}
   .cal-pick{left:2px;right:2px;padding:0;font-size:0}
   .book-opts label:not(.grow){flex:1 1 40%}
   .book-links .btn{flex:1 1 140px;justify-content:center}
@@ -562,7 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="center reveal">
       <div class="eyebrow">Availability</div>
       <h2 class="title">When to reach me</h2>
-      <p class="lead">My office hours are blocked out below, shown in your own time zone. Click any free time, outside the red blocks, to send me a meeting invite.</p>
+      <p class="lead">My office hours are blocked out below, shown in your own time zone. Click any free time, outside the blocked hours, to send me a meeting invite.</p>
     </div>
     <div class="cal reveal">
       <div class="cal-top">
@@ -576,7 +579,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p class="cal-note" id="calNote"></p>
       <div class="cal-days" id="calDays"></div>
       <div class="cal-body" id="calBody"></div>
-      <div class="cal-key"><span><i class="k-busy"></i>At work (blocked)</span><span><i></i>Free</span><span><i class="k-pick"></i>Your meeting</span><span><i class="k-now"></i>Now</span></div>
+      <div class="cal-key"><span><i class="k-busy"></i>At work (blocked)</span><span><i class="k-sleep"></i>Sleeping (blocked)</span><span><i></i>Free</span><span><i class="k-pick"></i>Your meeting</span><span><i class="k-now"></i>Now</span></div>
       <div class="book" id="book">
         <h3>Book a meeting</h3>
         <p class="book-sub" id="bkSub">Choose a time and your calendar opens with the invite ready, with me added as a guest. Send it and I'll accept, or reply with another time.</p>
@@ -636,6 +639,8 @@ const skills = [
 
 // Office hours: 24-hour clock, in Vinod's own time zone. days: 0 = Sunday ... 6 = Saturday
 const office = { tz: "America/Los_Angeles", start: 8, end: 17, days: [1,2,3,4,5] };
+// Sleeping hours, every day, same time zone (from 11 PM until 6 AM the next morning)
+const sleep = { from: 23, to: 6 };
 // Meeting invites go to this address. Visitors can book any time outside office hours.
 const booking = { email: "vinodnewlaptop2025@gmail.com" };
 
@@ -786,7 +791,11 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
     for (let i = 0; i < 3; i++) { const w = wall(ms, tz); ms += want - (w.day + w.hour*36e5); }
     return ms;
   };
-  const busy = (day) => office.days.includes(new Date(day).getUTCDay()) ? [moment(day, office.start, office.tz), moment(day, office.end, office.tz)] : null;
+  // blocked times that start on this day (in Vinod's time zone): office hours on work days, sleep every night
+  const busy = (day) => [
+    ...(office.days.includes(new Date(day).getUTCDay()) ? [{ a: moment(day, office.start, office.tz), b: moment(day, office.end, office.tz), kind: "work" }] : []),
+    { a: moment(day, sleep.from, office.tz), b: moment(day + DAY, sleep.to, office.tz), kind: "sleep" }
+  ];
   const time = (ms, tz) => new Intl.DateTimeFormat("en-US", {timeZone:tz, hour:"numeric", minute:"2-digit"}).format(ms).replace(":00", "");
   const name = (ms, tz, style, loc = "en-US") => new Intl.DateTimeFormat(loc, {timeZone:tz, timeZoneName:style}).formatToParts(ms).find(x => x.type === "timeZoneName").value;
   // short name such as IST or PST; browsers only know some of these in the local flavour of English
@@ -807,16 +816,18 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
     $("calRange").textContent = dayFmt(days[0], {month:"short", day:"numeric"}) + " – " + dayFmt(days[6], {month:"short", day:"numeric", year:"numeric"});
     $("calDays").innerHTML = "<div></div>" + days.map(d => `<div class="${d===here.day?"today":""}">${dayFmt(d,{weekday:"short"})}<b>${dayFmt(d,{day:"numeric"})}</b></div>`).join("");
 
-    const cols = days.map(() => ""); let sample;
+    const cols = days.map(() => ""); let sample, nap;
     for (let d = first - 2*DAY; d <= days[6] + 2*DAY; d += DAY) {
-      const b = busy(d); if (!b) continue;
-      const s = wall(b[0], tz), e = wall(b[1], tz), label = time(b[0], tz) + " – " + time(b[1], tz);
-      if (d >= first) sample ??= b;
-      // a block that crosses midnight for the visitor is drawn in two parts
-      const parts = s.day === e.day ? [[s.day, s.hour, e.hour]] : [[s.day, s.hour, 24], [e.day, 0, e.hour]];
-      for (const [day, from, to] of parts) {
-        const i = days.indexOf(day); if (i < 0 || to <= from) continue;
-        cols[i] += `<div class="cal-busy" style="top:${from/24*100}%;height:${(to-from)/24*100}%" title="At work: ${label}"><b>Busy</b><span>${label}</span></div>`;
+      for (const x of busy(d)) {
+        const s = wall(x.a, tz), e = wall(x.b, tz), label = time(x.a, tz) + " – " + time(x.b, tz), work = x.kind === "work";
+        if (d >= first && work) sample ??= [x.a, x.b];
+        if (d >= first && !work) nap ??= [x.a, x.b];
+        // a block that crosses midnight for the visitor is drawn in parts
+        for (let day = s.day; day <= e.day; day += DAY) {
+          const i = days.indexOf(day), from = day === s.day ? s.hour : 0, to = day === e.day ? e.hour : 24;
+          if (i < 0 || to <= from) continue;
+          cols[i] += `<div class="cal-busy${work ? "" : " sleep"}" style="top:${from/24*100}%;height:${(to-from)/24*100}%" title="${work ? "At work" : "Sleeping"}: ${label}"><b>${work ? "Busy" : "Asleep"}</b><span>${label}</span></div>`;
+        }
       }
     }
     // the visitor's chosen meeting
@@ -840,6 +851,10 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
     $("calNote").innerHTML = wall(b0, tz).hour === office.start && z === home
       ? `I'm at work <b>${mine}</b>, Monday to Friday.`
       : `I'm at work <b>${time(b0, tz)} to ${time(b1, tz)} ${esc(z)}</b>, which is ${mine}, Monday to Friday.`;
+    const [n0, n1] = nap, nz = abbr(n0, tz), nhome = abbr(n0, office.tz);
+    $("calNote").innerHTML += nz === nhome
+      ? ` I'm asleep <b>${time(n0, office.tz)} to ${time(n1, office.tz)} ${nhome}</b> every day.`
+      : ` I'm asleep <b>${time(n0, tz)} to ${time(n1, tz)} ${esc(nz)}</b> (${time(n0, office.tz)} to ${time(n1, office.tz)} ${nhome}) every day.`;
   }
   // ----- booking -----
   let shown = [];
@@ -847,7 +862,7 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
   const ymd = day => new Date(day).toISOString().slice(0, 10);
   const setStart = ms => { const w = wall(ms, tz); $("bkDate").value = ymd(w.day); $("bkTime").value = pad(Math.floor(w.hour + 1e-9)) + ":" + pad(Math.round(w.hour % 1 * 60) % 60); };
   const clash = (a, b) => { // the office-hours block this meeting overlaps, if any
-    for (let d = wall(a, office.tz).day - DAY; d <= wall(b, office.tz).day + DAY; d += DAY) { const x = busy(d); if (x && a < x[1] && b > x[0]) return x; }
+    for (let d = wall(a, office.tz).day - DAY; d <= wall(b, office.tz).day + DAY; d += DAY) { for (const x of busy(d)) if (a < x.b && b > x.a) return x; }
   };
   function sel(){
     const d = $("bkDate").value, t = $("bkTime").value; if (!d || !t) return null;
@@ -856,7 +871,7 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
     const start = moment(Date.UTC(Y, M-1, D), h + mi/60, tz), end = start + dur*6e4, x = dur && clash(start, end);
     const err = !dur ? "Choose how long the meeting should be."
       : start < Date.now() ? "That time has already passed. Please pick a later time."
-      : x ? `That overlaps my office hours (${time(x[0], tz)} – ${time(x[1], tz)} ${abbr(x[0], tz)}). Please pick a time outside the red blocks.` : "";
+      : x ? `That overlaps ${x.kind === "work" ? "my office hours" : "my sleeping hours"} (${time(x.a, tz)} – ${time(x.b, tz)} ${abbr(x.a, tz)}). Please pick a time outside the blocked hours.` : "";
     return { start, end, dur, err };
   }
   function drawInvite(){
@@ -898,7 +913,7 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
   }));
   $("bkTopic").oninput = drawInvite;
   // start with the next free hour
-  { let ms = Math.ceil(Date.now()/36e5)*36e5, x; while ((x = clash(ms, ms + 18e5))) ms = x[1]; setStart(ms); }
+  { let ms = Math.ceil(Date.now()/36e5)*36e5, x; while ((x = clash(ms, ms + 18e5))) ms = x.b; setStart(ms); }
 
   $("calPrev").onclick = () => { if (page) { page--; draw(); } };
   $("calNext").onclick = () => { page++; draw(); };
