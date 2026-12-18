@@ -876,7 +876,7 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
   }
   function drawInvite(){
     const go = $("bkGo"), m = sel();
-    $("bkSub").textContent = `Choose a time in ${abbr(Date.now(), tz)}, or click a free spot on the calendar. Your calendar opens with the invite ready and me added as a guest. Send it and I'll accept, or reply with another time.`;
+    $("bkSub").textContent = `Choose a time in ${abbr(Date.now(), tz)}, or click a free spot on the calendar. Outlook opens with the invite ready and me added as a guest, or you can email me instead. Send it and I'll accept, or reply with another time.`;
     if (!m) { go.hidden = true; return; }
     if (m.err) { go.innerHTML = `<p class="book-err">${esc(m.err)}</p>`; go.hidden = false; return; }
     const pick = m.start, end = m.end, z = abbr(pick, tz), home = abbr(pick, office.tz);
@@ -889,13 +889,12 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
     const body = `Meeting requested through vinodsiram.com.\n\n${topic ? "Topic: " + topic + "\n" : ""}Time: ${when}${z === home ? "" : " (" + his + ")"}\n\nPlease add a Microsoft Teams or Google Meet link, or a phone number to call.`;
     const iso = ms => new Date(ms).toISOString().replace(/\.\d{3}/, "");
     const q = o => Object.entries(o).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
-    const g = "https://calendar.google.com/calendar/render?" + q({action:"TEMPLATE", text:title, dates:iso(pick).replace(/[-:]/g,"") + "/" + iso(end).replace(/[-:]/g,""), details:body, add:booking.email});
     const o = host => `https://${host}/calendar/0/deeplink/compose?` + q({path:"/calendar/action/compose", rru:"addevent", subject:title, startdt:iso(pick), enddt:iso(end), body, to:booking.email});
     const mail = `mailto:${booking.email}?` + q({subject:title, body:"Hi Vinod,\n\nCould we meet at this time?\n\n" + body.replace("Meeting requested through vinodsiram.com.\n\n", "")});
     const link = (href, label, cls = "btn-ghost") => `<a class="btn ${cls}" href="${esc(href).replace(/"/g,"&quot;")}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
     go.innerHTML = `<p><b>${esc(when)}</b>${z === home ? "" : ` <span>(${esc(his)} for me)</span>`}</p>
-      <div class="book-links">${link(g, "Google Calendar", "btn-primary")}${link(o("outlook.office.com"), "Outlook (work or school)")}${link(o("outlook.live.com"), "Outlook.com")}${link(mail, "Email instead")}</div>
-      <small>Your calendar opens in a new tab with the time and my email filled in. Save it to send me the invite. Nothing is booked until you send it.</small>`;
+      <div class="book-links">${link(o("outlook.office.com"), "Outlook (work or school)", "btn-primary")}${link(o("outlook.live.com"), "Outlook.com")}${link(mail, "Email instead")}</div>
+      <small>Outlook opens in a new tab with the time and my email filled in. Click Send to send me the invite, or use Email instead. Nothing is booked until you send it.</small>`;
     go.hidden = false;
   }
   $("calBody").addEventListener("click", e => {
