@@ -311,6 +311,30 @@ section{padding:100px 0}
 .cal-key i{width:16px;height:12px;border-radius:4px;border:1px solid #4a4a4a}
 .cal-key .k-busy{background:#3b1c1f;border:0;border-left:3px solid var(--accent)}
 .cal-key .k-now{height:2px;border:0;background:#fff}
+.cal-open{position:absolute;left:3px;right:3px;border-radius:8px;border:1px dashed rgba(74,222,128,.5);background:rgba(74,222,128,.07);color:#86efac;font-size:.72rem;font-weight:700;padding:5px 8px;cursor:pointer;text-align:left;font-family:inherit;overflow:hidden}
+.cal-open:hover{background:rgba(74,222,128,.16)}
+.cal-key .k-open{border:1px dashed rgba(74,222,128,.6);background:rgba(74,222,128,.1)}
+.book{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.book h3{font-size:1.15rem}
+.book-sub{color:var(--muted);font-size:.9rem;margin:4px 0 16px}
+.book-opts{display:flex;gap:12px;flex-wrap:wrap}
+.book-opts label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.book-opts .grow{flex:1;min-width:220px}
+.book-opts select,.book-opts input{font:inherit;font-size:.92rem;font-weight:500;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+.book-opts input:focus,.book-opts select:focus{outline:none;border-color:var(--accent)}
+.book-days,.book-slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.book button.chip{font:inherit;font-size:.85rem;font-weight:600;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.book button.chip:hover{border-color:var(--accent)}
+.book button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.book-days small{color:var(--dim);font-weight:500;margin-left:4px}
+.book button.chip[aria-pressed="true"] small{color:#ffe2e0}
+.book-empty{color:var(--muted);font-size:.9rem}
+.book-go{margin-top:20px;background:var(--card2);border:1px solid rgba(242,84,91,.35);border-radius:16px;padding:18px}
+.book-go p{font-size:.95rem}
+.book-go p span{color:var(--muted);font-size:.88rem}
+.book-links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.book-links .btn{padding:9px 16px;font-size:.85rem}
+.book-go small{display:block;color:var(--dim);font-size:.8rem;line-height:1.5}
 .contact-box{background:linear-gradient(135deg,rgba(242,84,91,.14),rgba(255,122,89,.05));border:1px solid rgba(242,84,91,.3);border-radius:28px;padding:56px 40px;text-align:center}
 .contact-items{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:32px}
 .contact-items a{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:14px 22px;border-radius:16px;font-weight:600;transition:.2s}
@@ -360,6 +384,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .cal-busy{left:2px;right:2px;padding:5px 0;text-align:center;border-left:0;border-top:3px solid var(--accent);border-radius:6px}
   .cal-busy b{font-size:.66rem}
   .cal-busy span{display:none}
+  .cal-open{left:2px;right:2px;padding:3px 0;text-align:center;font-size:.6rem}
+  .book-links .btn{flex:1 1 140px;justify-content:center}
   .contact-items{flex-direction:column;gap:12px}
   .contact-items a{justify-content:center;padding:14px 10px;gap:10px;font-size:clamp(.78rem,3.8vw,.95rem);min-width:0;overflow-wrap:anywhere}
 }
@@ -536,7 +562,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="center reveal">
       <div class="eyebrow">Availability</div>
       <h2 class="title">When to reach me</h2>
-      <p class="lead">My office hours are blocked out below, shown in your own time zone.</p>
+      <p class="lead">My office hours are blocked out below, shown in your own time zone. Pick an open time to send me a meeting invite.</p>
     </div>
     <div class="cal reveal">
       <div class="cal-top">
@@ -550,7 +576,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p class="cal-note" id="calNote"></p>
       <div class="cal-days" id="calDays"></div>
       <div class="cal-body" id="calBody"></div>
-      <div class="cal-key"><span><i class="k-busy"></i>At work (blocked)</span><span><i></i>Outside office hours</span><span><i class="k-now"></i>Now</span></div>
+      <div class="cal-key"><span><i class="k-busy"></i>At work (blocked)</span><span><i class="k-open"></i>Open for meetings</span><span><i class="k-now"></i>Now</span></div>
+      <div class="book" id="book">
+        <h3>Book a meeting</h3>
+        <p class="book-sub">Choose a time and your calendar opens with the invite ready, with me added as a guest. Send it and I'll accept, or reply with another time.</p>
+        <div class="book-opts">
+          <label>Length <select id="bkDur"><option value="30">30 minutes</option><option value="60">1 hour</option></select></label>
+          <label class="grow">Topic (optional) <input id="bkTopic" maxlength="80" placeholder="e.g. Oracle migration project"></label>
+        </div>
+        <div class="book-days" id="bkDays"></div>
+        <div class="book-slots" id="bkSlots"></div>
+        <div class="book-go" id="bkGo" aria-live="polite" hidden></div>
+      </div>
     </div>
   </div>
 </section>
@@ -599,6 +636,11 @@ const skills = [
 
 // Office hours: 24-hour clock, in Vinod's own time zone. days: 0 = Sunday ... 6 = Saturday
 const office = { tz: "America/Los_Angeles", start: 8, end: 17, days: [1,2,3,4,5] };
+// Times visitors can book, in the same time zone. slot = minutes between start times, notice = hours ahead
+const booking = {
+  email: "vinodnewlaptop2025@gmail.com", slot: 30, notice: 12,
+  windows: [ { days: [1,2,3,4,5], from: 18, to: 21 }, { days: [0,6], from: 9, to: 17 } ]
+};
 
 // ---------- VIDEOS ----------
 // To add a video, copy one line below and paste the YouTube link, a title, a topic and
@@ -780,6 +822,28 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
         cols[i] += `<div class="cal-busy" style="top:${from/24*100}%;height:${(to-from)/24*100}%" title="At work: ${label}"><b>Busy</b><span>${label}</span></div>`;
       }
     }
+    // open windows on the grid, and the start times visitors can book
+    const dur = +$("bkDur").value, soonest = now + booking.notice*36e5; slots = [];
+    for (let d = first - 2*DAY; d <= days[6] + 2*DAY; d += DAY) {
+      for (const w of booking.windows) {
+        if (!w.days.includes(new Date(d).getUTCDay())) continue;
+        for (let h = w.from; h + dur/60 <= w.to + 1e-9; h += booking.slot/60) {
+          const ms = moment(d, h, office.tz);
+          if (ms >= soonest && days.includes(wall(ms, tz).day)) slots.push(ms);
+        }
+        const a = Math.max(moment(d, w.from, office.tz), soonest), b = moment(d, w.to, office.tz);
+        if (a >= b) continue;
+        const s = wall(a, tz), e = wall(b, tz);
+        const parts = s.day === e.day ? [[s.day, s.hour, e.hour]] : [[s.day, s.hour, 24], [e.day, 0, e.hour]];
+        for (const [day, from, to] of parts) {
+          const i = days.indexOf(day); if (i < 0 || to <= from) continue;
+          cols[i] += `<button class="cal-open" data-day="${day}" style="top:${from/24*100}%;height:${(to-from)/24*100}%" title="Open: ${time(a, tz)} – ${time(b, tz)}">Open</button>`;
+        }
+      }
+    }
+    slots.sort((x, y) => x - y);
+    drawPicker();
+
     const t = days.indexOf(here.day);
     if (t >= 0) cols[t] += `<div class="cal-now" style="top:${here.hour/24*100}%"></div>`;
     const hours = Array.from({length:7}, (_, i) => (i+1)*3).map(h => `<span style="top:${h/24*100}%">${h%12||12} ${h<12?"AM":"PM"}</span>`).join("");
@@ -791,6 +855,51 @@ document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", ()
       ? `I'm at work <b>${mine}</b>, Monday to Friday.`
       : `I'm at work <b>${time(b0, tz)} to ${time(b1, tz)} ${esc(z)}</b>, which is ${mine}, Monday to Friday.`;
   }
+  // ----- booking -----
+  let slots = [], pickDay = null, pick = null;
+  function drawPicker(){
+    const byDay = new Map();
+    for (const ms of slots) { const d = wall(ms, tz).day; byDay.set(d, [...(byDay.get(d) || []), ms]); }
+    if (!byDay.has(pickDay)) pickDay = byDay.keys().next().value ?? null;
+    if (!slots.includes(pick)) pick = null;
+    $("bkDays").innerHTML = byDay.size ? [...byDay].map(([d, l]) => `<button class="chip" data-day="${d}" aria-pressed="${d===pickDay}">${dayFmt(d,{weekday:"short", month:"short", day:"numeric"})}<small>${l.length}</small></button>`).join("")
+      : '<p class="book-empty">No open times in these 7 days. Use the arrow above to see the next week.</p>';
+    $("bkSlots").innerHTML = (byDay.get(pickDay) || []).map(ms => `<button class="chip" data-ms="${ms}" aria-pressed="${ms===pick}">${time(ms, tz)}</button>`).join("");
+    drawInvite();
+  }
+  function drawInvite(){
+    const go = $("bkGo");
+    if (pick === null) { go.hidden = true; return; }
+    const end = pick + +$("bkDur").value*6e4, z = abbr(pick, tz), home = abbr(pick, office.tz);
+    const when = `${new Intl.DateTimeFormat("en-US",{timeZone:tz, weekday:"short", month:"short", day:"numeric"}).format(pick)} · ${time(pick, tz)} – ${time(end, tz)} ${z}`;
+    const his = `${new Intl.DateTimeFormat("en-US",{timeZone:office.tz, weekday:"short"}).format(pick)} ${time(pick, office.tz)} – ${time(end, office.tz)} ${home}`;
+    const topic = $("bkTopic").value.trim();
+    const title = "Meeting with Vinod Siram" + (topic ? ": " + topic : "");
+    const body = `Meeting requested through vinodsiram.com.\n\n${topic ? "Topic: " + topic + "\n" : ""}Time: ${when}${z === home ? "" : " (" + his + ")"}\n\nPlease add a Microsoft Teams or Google Meet link, or a phone number to call.`;
+    const iso = ms => new Date(ms).toISOString().replace(/\.\d{3}/, "");
+    const q = o => Object.entries(o).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+    const g = "https://calendar.google.com/calendar/render?" + q({action:"TEMPLATE", text:title, dates:iso(pick).replace(/[-:]/g,"") + "/" + iso(end).replace(/[-:]/g,""), details:body, add:booking.email});
+    const o = host => `https://${host}/calendar/0/deeplink/compose?` + q({path:"/calendar/action/compose", rru:"addevent", subject:title, startdt:iso(pick), enddt:iso(end), body, to:booking.email});
+    const m = `mailto:${booking.email}?` + q({subject:title, body:"Hi Vinod,\n\nCould we meet at this time?\n\n" + body.replace("Meeting requested through vinodsiram.com.\n\n", "")});
+    const link = (href, label, cls = "btn-ghost") => `<a class="btn ${cls}" href="${esc(href).replace(/"/g,"&quot;")}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
+    go.innerHTML = `<p><b>${esc(when)}</b>${z === home ? "" : ` <span>(${esc(his)} for me)</span>`}</p>
+      <div class="book-links">${link(g, "Google Calendar", "btn-primary")}${link(o("outlook.office.com"), "Outlook (work or school)")}${link(o("outlook.live.com"), "Outlook.com")}${link(m, "Email instead")}</div>
+      <small>Your calendar opens in a new tab with the time and my email filled in. Save it to send me the invite. Nothing is booked until you send it.</small>`;
+    go.hidden = false;
+  }
+  $("book").addEventListener("click", e => {
+    const b = e.target.closest("button.chip"); if (!b) return;
+    if (b.dataset.day) { pickDay = +b.dataset.day; pick = null; } else pick = +b.dataset.ms;
+    drawPicker();
+  });
+  $("calBody").addEventListener("click", e => {
+    const b = e.target.closest(".cal-open"); if (!b) return;
+    pickDay = +b.dataset.day; pick = null; drawPicker();
+    $("bkDays").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  $("bkDur").onchange = draw;
+  $("bkTopic").oninput = drawInvite;
+
   $("calPrev").onclick = () => { if (page) { page--; draw(); } };
   $("calNext").onclick = () => { page++; draw(); };
   $("calTz").onchange = e => { tz = e.target.value; draw(); };
